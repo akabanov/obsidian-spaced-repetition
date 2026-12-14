@@ -119,6 +119,46 @@
   height: 100%;
 }
 
+/* src/ui/review-layout.css */
+body {
+  --sr-outer-margin: 24px;
+  --sr-inset: 20px;
+}
+body #sr-modal-view {
+  padding: var(--sr-outer-margin) !important;
+}
+body .sr-tab-view {
+  padding-left: var(--sr-outer-margin) !important;
+  padding-right: var(--sr-outer-margin) !important;
+  padding-top: var(--sr-outer-margin) !important;
+}
+body .sr-card-container {
+  --internal-side-padding: var(--sr-inset);
+}
+body .sr-card-toolbar {
+  padding-left: var(--sr-inset);
+  padding-right: var(--sr-inset);
+}
+body .sr-card-container .sr-content {
+  padding-top: var(--size-4-6) !important;
+  line-height: 1.6;
+}
+body .sr-card-container .sr-content hr {
+  margin: 1.5rem 0;
+}
+body .sr-context {
+  color: color-mix(
+    in srgb,
+    var(--text-normal) 85%,
+    var(--background-primary)
+  ) !important;
+  font-weight: 600;
+}
+.is-phone {
+  --sr-outer-margin: 8px;
+  --sr-inset: 12px;
+}
+
 /* src/ui/obsidian-ui-components/item-views/tab-view.css */
 .sr-tab-view {
   --bottom-statusbar-clearance: var(--size-4-8);

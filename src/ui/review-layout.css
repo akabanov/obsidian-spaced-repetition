@@ -1,0 +1,59 @@
+/*
+ * Review UI layout: breathing room around the review window, one shared inset for the toolbar,
+ * card text and answer bar, a little more line height, and a bolder breadcrumb.
+ * Previously a user CSS snippet; embedded so it ships with the plugin.
+ *
+ * Selectors are prefixed with `body` so they win over the component stylesheets regardless of the
+ * order in which the bundler concatenates them.
+ */
+
+body {
+    --sr-outer-margin: 24px; /* space around the whole review window */
+    --sr-inset: 20px; /* one shared side inset for toolbar, card text and answer bar */
+}
+
+/* Popup (modal) review window */
+body #sr-modal-view {
+    padding: var(--sr-outer-margin) !important;
+}
+
+/* Review opened in a tab */
+body .sr-tab-view {
+    padding-left: var(--sr-outer-margin) !important;
+    padding-right: var(--sr-outer-margin) !important;
+    padding-top: var(--sr-outer-margin) !important;
+}
+
+/* Same inset everywhere so the edges line up.
+   The plugin uses --internal-side-padding for the card text and the answer bar,
+   and a fixed padding for the toolbar, so both are set here. */
+body .sr-card-container {
+    --internal-side-padding: var(--sr-inset);
+}
+body .sr-card-toolbar {
+    padding-left: var(--sr-inset);
+    padding-right: var(--sr-inset);
+}
+
+/* Card text: a little more air above and between lines */
+body .sr-card-container .sr-content {
+    padding-top: var(--size-4-6) !important;
+    line-height: 1.6;
+}
+
+/* Divider between question and answer */
+body .sr-card-container .sr-content hr {
+    margin: 1.5rem 0;
+}
+
+/* Breadcrumb line above the card ("Note name > Heading ...") */
+body .sr-context {
+    color: color-mix(in srgb, var(--text-normal) 85%, var(--background-primary)) !important;
+    font-weight: 600;
+}
+
+/* Phones: smaller margins so the text keeps its width */
+.is-phone {
+    --sr-outer-margin: 8px;
+    --sr-inset: 12px;
+}

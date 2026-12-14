@@ -1,4 +1,5 @@
 import "src/ui/styles.css";
+import "src/ui/review-layout.css";
 import { Menu, MenuItem, Notice, Platform, TAbstractFile, TFile, WorkspaceLeaf } from "obsidian";
 
 import { DataStore } from "src/data/data-store/base/data-store";
