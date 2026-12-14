@@ -108,6 +108,22 @@ export class RepItemScheduleInfoFsrs extends RepItemScheduleInfo {
     }
 
     /**
+     * Checks if the repetition item is due.
+     *
+     * FSRS stores `due` as an exact timestamp (review time + interval). For day-scale intervals
+     * that would make a card reviewed at 21:00 appear only at 21:00 on its due day, so such cards
+     * are due from the start of their due day (honouring the "start of day" setting), like SM-2
+     * cards. Short-term (minute-scale learning / relearning) cards stay due at the exact time.
+     *
+     * @returns {boolean} - True if the repetition item is due, false otherwise.
+     */
+    isDue(): boolean {
+        if (!this.dueDate) return false;
+        if (this.isShortTerm()) return super.isDue();
+        return this.dueDate.isBefore(globalDateProvider.nextDayStart);
+    }
+
+    /**
      * Checks if the repetition item is short term.
      *
      * @returns {boolean} - True if the repetition item is short term, false otherwise.

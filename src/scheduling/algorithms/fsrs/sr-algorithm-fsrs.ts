@@ -7,6 +7,7 @@ import { ISRAlgorithm, SRAlgorithmType } from "src/scheduling/algorithms/base/is
 import { RepItemScheduleInfo } from "src/scheduling/algorithms/base/rep-item-schedule-info";
 import { ReviewResponse } from "src/scheduling/algorithms/base/repetition-item";
 import {
+    alignElapsedDaysToLogicalDays,
     buildFsrsParameters,
     reviewResponseToFsrsGrade,
     sm2ScheduleToFsrsCard,
@@ -109,7 +110,7 @@ export class SrsAlgorithmFsrs implements ISRAlgorithm {
                 : sm2ScheduleToFsrsCard(schedule, now);
 
         const recordLog = this.scheduler.next(
-            card,
+            alignElapsedDaysToLogicalDays(card, now),
             now.toDate(),
             reviewResponseToFsrsGrade(response),
         );

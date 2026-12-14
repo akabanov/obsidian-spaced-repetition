@@ -4,6 +4,7 @@ import { CardInput, FSRSParameters, Grade, Rating, State } from "ts-fsrs";
 import { SRSettings } from "src/data/settings";
 import { RepItemScheduleInfo } from "src/scheduling/algorithms/base/rep-item-schedule-info";
 import { ReviewResponse } from "src/scheduling/algorithms/base/repetition-item";
+import { globalDateProvider } from "src/utils/dates";
 
 export const FSRS_COMMENT_PREFIX = "fsrs";
 
@@ -129,4 +130,33 @@ export function parseFsrsTimestamp(input: string): Moment | null {
  */
 export function clamp(value: number, min: number, max: number): number {
     return Math.min(max, Math.max(min, value));
+}
+
+/**
+ * ts-fsrs derives "elapsed days" from the difference of the UTC calendar dates of the last and the
+ * current review, which ignores the configured start of day and the local time zone. Reviewing in
+ * the early morning a card that was reviewed in the evening could therefore count as 0 elapsed days
+ * (a same-day review) instead of 1.
+ *
+ * Returns a copy of the card whose `last_review` is moved so that the library sees exactly the
+ * number of whole *logical* days (see IDateProvider.logicalDayNumber) between the two reviews.
+ *
+ * @param {CardInput} card - The card as returned by RepItemScheduleInfoFsrs.toFsrsCardInput().
+ * @param {Moment} now - The review time.
+ * @returns {CardInput} - The card with an aligned `last_review` and `elapsed_days`.
+ */
+export function alignElapsedDaysToLogicalDays(card: CardInput, now: Moment): CardInput {
+    if (!card.last_review || card.state === State.New) {
+        return card;
+    }
+    const elapsedDays = Math.max(
+        0,
+        globalDateProvider.logicalDayNumber(now) -
+            globalDateProvider.logicalDayNumber(moment(card.last_review)),
+    );
+    return {
+        ...card,
+        ["elapsed_days"]: elapsedDays,
+        ["last_review"]: new Date(now.valueOf() - elapsedDays * 86400000),
+    };
 }

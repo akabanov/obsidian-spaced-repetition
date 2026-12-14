@@ -97,6 +97,16 @@ export function formatDateWithMoment(ticks: number, format: string): string {
 export interface IDateProvider {
     get now(): Moment;
     get today(): Moment;
+    /**
+     * The instant at which the next "logical day" begins, i.e. the next occurrence of the
+     * configured start-of-day time (midnight when no day boundary is set).
+     */
+    get nextDayStart(): Moment;
+    /**
+     * Number of the logical day (days since the epoch, shifted by the configured start of day)
+     * that the given instant belongs to. Differences between two values are whole logical days.
+     */
+    logicalDayNumber(instant: Moment): number;
     getDayBoundary(): IDayBoundary | null;
     setDayBoundary(dayBoundary: IDayBoundary | null): void;
 }
@@ -107,6 +117,37 @@ export interface IDayBoundary {
     second: number;
 }
 
+/** The moment on the same calendar day as `day` at which the day boundary occurs. */
+function boundaryOnDayOf(day: Moment, boundary: IDayBoundary | null): Moment {
+    const result = day.clone().startOf("day");
+    if (boundary) {
+        result.hour(boundary.hour).minute(boundary.minute).second(boundary.second);
+    }
+    return result;
+}
+
+/** The calendar day (at midnight) that the logical day containing `now` is labelled with. */
+function logicalToday(now: Moment, boundary: IDayBoundary | null): Moment {
+    const result = now.clone().startOf("day");
+    if (now.isBefore(boundaryOnDayOf(now, boundary))) {
+        result.subtract(1, "day");
+    }
+    return result;
+}
+
+function nextLogicalDayStart(now: Moment, boundary: IDayBoundary | null): Moment {
+    const todaysBoundary = boundaryOnDayOf(now, boundary);
+    return now.isBefore(todaysBoundary)
+        ? todaysBoundary
+        : boundaryOnDayOf(now.clone().add(1, "day"), boundary);
+}
+
+function logicalDayNumberOf(instant: Moment, boundary: IDayBoundary | null): number {
+    const day = logicalToday(instant, boundary);
+    // Use the local calendar fields so the result is not affected by DST or the UTC offset.
+    return Math.round(Date.UTC(day.year(), day.month(), day.date()) / 86400000);
+}
+
 export class LiveDateProvider implements IDateProvider {
     private dayBoundary: IDayBoundary | null = null;
 
@@ -115,30 +156,15 @@ export class LiveDateProvider implements IDateProvider {
     }
 
     get today(): Moment {
-        let result: Moment = moment().startOf("day");
+        return logicalToday(moment(), this.dayBoundary);
+    }
 
-        // Skip to old today behavior if dayBoundary is set and it is midnight to avoid day boundary issues
-        if (
-            this.dayBoundary &&
-            this.dayBoundary.hour !== 0 &&
-            this.dayBoundary.minute !== 0 &&
-            this.dayBoundary.second !== 0
-        ) {
-            const nowTime = moment();
-            const customDayBoundary = moment()
-                .hour(this.dayBoundary.hour)
-                .minute(this.dayBoundary.minute)
-                .second(this.dayBoundary.second)
-                .millisecond(0);
+    get nextDayStart(): Moment {
+        return nextLogicalDayStart(moment(), this.dayBoundary);
+    }
 
-            if (nowTime.isBefore(customDayBoundary)) {
-                result = moment().startOf("day").subtract(1, "day");
-            } else {
-                result = moment().startOf("day");
-            }
-        }
-
-        return result;
+    logicalDayNumber(instant: Moment): number {
+        return logicalDayNumberOf(instant, this.dayBoundary);
     }
 
     getDayBoundary(): IDayBoundary | null {
@@ -163,7 +189,15 @@ export class StaticDateProvider implements IDateProvider {
     }
 
     get today(): Moment {
-        return this.moment.clone().startOf("day");
+        return logicalToday(this.moment, this.dayBoundary);
+    }
+
+    get nextDayStart(): Moment {
+        return nextLogicalDayStart(this.moment, this.dayBoundary);
+    }
+
+    logicalDayNumber(instant: Moment): number {
+        return logicalDayNumberOf(instant, this.dayBoundary);
     }
 
     static fromDateStr(str: string): StaticDateProvider {
@@ -229,6 +263,14 @@ function getOriginDateAsMoment(): Moment {
 export function setupStaticDateProviderOriginDatePlusDays(days: number) {
     const simulatedDate: Moment = getOriginDateAsMoment().add(days, "d");
     globalDateProvider = new StaticDateProvider(simulatedDate);
+}
+
+export function setupStaticDateProviderAt(
+    instant: Moment,
+    dayBoundary: IDayBoundary | null = null,
+) {
+    globalDateProvider = new StaticDateProvider(instant);
+    globalDateProvider.setDayBoundary(dayBoundary);
 }
 
 export function setupStaticDateProvider20230906() {
