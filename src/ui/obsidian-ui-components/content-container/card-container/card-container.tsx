@@ -111,7 +111,6 @@ export class CardContainer {
             settings,
             this.showAnswerHandler,
             this.processReviewHandler,
-            this.app,
         );
     }
 

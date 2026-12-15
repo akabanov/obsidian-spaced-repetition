@@ -265,18 +265,6 @@ body .sr-context {
 .sr-response-button > * {
   display: none;
 }
-.sr-response-button > kbd.sr-key-hint {
-  display: inline-block;
-  margin-left: var(--size-4-2);
-  padding: 0 var(--size-4-1);
-  line-height: 1.4;
-  font-family: var(--font-interface);
-  font-size: var(--font-ui-smaller);
-  border: 1px solid currentColor;
-  border-radius: var(--radius-s);
-  opacity: 0.7;
-  vertical-align: middle;
-}
 .sr-response-button.sr-show-answer-button > span.sr-large-text {
   display: inline;
 }
@@ -365,22 +353,22 @@ body:not(.is-mobile)
 body:not(.is-mobile)
   .sr-card-container:not(.sr-custom-hotkeys)
   .sr-response-button.sr-again-button::after {
-  content: "0";
-}
-body:not(.is-mobile)
-  .sr-card-container:not(.sr-custom-hotkeys)
-  .sr-response-button.sr-hard-button::after {
   content: "1";
 }
 body:not(.is-mobile)
   .sr-card-container:not(.sr-custom-hotkeys)
-  .sr-response-button.sr-good-button::after {
+  .sr-response-button.sr-hard-button::after {
   content: "2";
 }
 body:not(.is-mobile)
   .sr-card-container:not(.sr-custom-hotkeys)
-  .sr-response-button.sr-easy-button::after {
+  .sr-response-button.sr-good-button::after {
   content: "3";
+}
+body:not(.is-mobile)
+  .sr-card-container:not(.sr-custom-hotkeys)
+  .sr-response-button.sr-easy-button::after {
+  content: "4";
 }
 
 /* src/ui/obsidian-ui-components/content-container/card-container/toolbar/toolbar.css */

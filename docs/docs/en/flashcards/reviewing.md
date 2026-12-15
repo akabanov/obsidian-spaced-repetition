@@ -79,8 +79,6 @@ To review faster, use the following keyboard shortcuts:
 - `3` => Review as `Good`
 - `4` => Review as `Easy`
 
-The review buttons show the key that triggers them. If you enable "Use custom hotkeys" in the settings, the built-in keys above are turned off and the buttons show the hotkeys you assigned in Obsidian's Hotkeys settings instead.
-
 ---
 
 ## Reviewing

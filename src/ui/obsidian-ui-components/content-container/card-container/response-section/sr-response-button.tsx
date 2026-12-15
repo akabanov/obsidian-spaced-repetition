@@ -3,7 +3,6 @@ import SRButtonComponent from "src/ui/sr-button";
 export default class SRResponseButtonComponent extends SRButtonComponent {
     private smallText: HTMLSpanElement;
     private largeText: HTMLSpanElement;
-    private keyHint: HTMLElement;
 
     constructor(
         container: HTMLElement,
@@ -31,10 +30,6 @@ export default class SRResponseButtonComponent extends SRButtonComponent {
         this.largeText = this.buttonEl.createSpan();
         this.largeText.addClass("sr-large-text");
 
-        this.keyHint = this.buttonEl.createEl("kbd");
-        this.keyHint.addClass("sr-key-hint");
-        this.keyHint.hide();
-
         if (props.text) {
             this.smallText.setText(props.text);
             this.largeText.setText(props.text);
@@ -47,15 +42,5 @@ export default class SRResponseButtonComponent extends SRButtonComponent {
 
     public setLargeText(text: string) {
         this.largeText.setText(text);
-    }
-
-    /** Shows the key that triggers this button; pass null to hide the hint. */
-    public setKeyHint(hint: string | null) {
-        if (hint === null) {
-            this.keyHint.hide();
-            return;
-        }
-        this.keyHint.setText(hint);
-        this.keyHint.show();
     }
 }
