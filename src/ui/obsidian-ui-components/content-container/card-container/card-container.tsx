@@ -111,6 +111,7 @@ export class CardContainer {
             settings,
             this.showAnswerHandler,
             this.processReviewHandler,
+            this.app,
         );
     }
 
@@ -436,7 +437,7 @@ export class CardContainer {
                 if (this.cardState !== CardState.Back) {
                     break;
                 }
-                void this.processReviewHandler(ReviewResponse.Hard);
+                void this.processReviewHandler(ReviewResponse.Again);
                 consumeKeyEvent();
                 break;
             case "Numpad2":
@@ -444,11 +445,19 @@ export class CardContainer {
                 if (this.cardState !== CardState.Back) {
                     break;
                 }
-                void this.processReviewHandler(ReviewResponse.Good);
+                void this.processReviewHandler(ReviewResponse.Hard);
                 consumeKeyEvent();
                 break;
             case "Numpad3":
             case "Digit3":
+                if (this.cardState !== CardState.Back) {
+                    break;
+                }
+                void this.processReviewHandler(ReviewResponse.Good);
+                consumeKeyEvent();
+                break;
+            case "Numpad4":
+            case "Digit4":
                 if (this.cardState !== CardState.Back) {
                     break;
                 }

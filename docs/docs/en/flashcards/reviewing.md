@@ -74,9 +74,12 @@ To review faster, use the following keyboard shortcuts:
 
 - `Space/Enter` => Show answer
 - `0` => Reset card's progress (Sorta like `Again` in Anki)
-- `1` => Review as `Hard`
-- `2` => Review as `Good`
-- `3` => Review as `Easy`
+- `1` => Review as `Again`
+- `2` => Review as `Hard`
+- `3` => Review as `Good`
+- `4` => Review as `Easy`
+
+The review buttons show the key that triggers them. If you enable "Use custom hotkeys" in the settings, the built-in keys above are turned off and the buttons show the hotkeys you assigned in Obsidian's Hotkeys settings instead.
 
 ---
 

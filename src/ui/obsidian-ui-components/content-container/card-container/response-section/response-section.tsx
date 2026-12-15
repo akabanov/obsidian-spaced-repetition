@@ -1,5 +1,5 @@
 import "src/ui/obsidian-ui-components/content-container/card-container/response-section/response-section.css";
-import { Platform } from "obsidian";
+import { App, Platform } from "obsidian";
 
 import { SRSettings } from "src/data/settings";
 import { t } from "src/lang/helpers";
@@ -7,6 +7,7 @@ import { RepItemScheduleInfo } from "src/scheduling/algorithms/base/rep-item-sch
 import { ReviewResponse } from "src/scheduling/algorithms/base/repetition-item";
 import { formatScheduleInterval } from "src/scheduling/algorithms/schedule-display";
 import { FlashcardReviewMode } from "src/scheduling/flashcard-review-sequencer";
+import { getKeyHint } from "src/ui/obsidian-ui-components/content-container/card-container/response-section/key-hints";
 import SRResponseButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/response-section/sr-response-button";
 import EmulatedPlatform from "src/utils/platform-detector";
 
@@ -18,12 +19,18 @@ export default class ResponseSectionComponent {
     public easyButton: SRResponseButtonComponent;
     public answerButton: SRResponseButtonComponent;
 
+    private settings: SRSettings;
+    private app: App;
+
     constructor(
         container: HTMLElement,
         settings: SRSettings,
         showAnswer: () => void,
         processReview: (response: ReviewResponse) => Promise<void>,
+        app: App,
     ) {
+        this.settings = settings;
+        this.app = app;
         this.responseEl = container.createDiv();
         this.responseEl.addClass("sr-response");
 
@@ -68,7 +75,18 @@ export default class ResponseSectionComponent {
         });
     }
 
+    /** Updates the key hints on the buttons (they depend on the custom hotkeys setting). */
+    private updateKeyHints() {
+        const use = this.settings.useCustomHotkeys;
+        this.answerButton.setKeyHint(getKeyHint(this.app, use, "ShowAnswer"));
+        this.againButton.setKeyHint(getKeyHint(this.app, use, ReviewResponse.Again));
+        this.hardButton.setKeyHint(getKeyHint(this.app, use, ReviewResponse.Hard));
+        this.goodButton.setKeyHint(getKeyHint(this.app, use, ReviewResponse.Good));
+        this.easyButton.setKeyHint(getKeyHint(this.app, use, ReviewResponse.Easy));
+    }
+
     public resetResponseButtons() {
+        this.updateKeyHints();
         // Sets all buttons in to their default state
         if (this.responseEl.hasClass("sr-is-hidden")) {
             this.responseEl.removeClass("sr-is-hidden");
@@ -103,6 +121,7 @@ export default class ResponseSectionComponent {
         if (this.responseEl.hasClass("sr-is-hidden")) {
             this.responseEl.removeClass("sr-is-hidden");
         }
+        this.updateKeyHints();
         // Shows the rating buttons and hides the show answer button
         this.answerButton.buttonEl.addClass("sr-is-hidden");
 

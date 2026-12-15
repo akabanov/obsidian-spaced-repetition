@@ -29,6 +29,19 @@
     display: none;
 }
 
+.sr-response-button > kbd.sr-key-hint {
+    display: inline-block;
+    margin-left: var(--size-4-2);
+    padding: 0 var(--size-4-1);
+    line-height: 1.4;
+    font-family: var(--font-interface);
+    font-size: var(--font-ui-smaller);
+    border: 1px solid currentColor;
+    border-radius: var(--radius-s);
+    opacity: 0.7;
+    vertical-align: middle;
+}
+
 .sr-response-button.sr-show-answer-button > span.sr-large-text {
     display: inline;
 }
