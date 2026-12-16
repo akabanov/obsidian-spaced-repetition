@@ -20,17 +20,12 @@ export class DeckContainer {
         parentEl: HTMLElement,
         changeReviewMode: (reviewMode: FlashcardReviewMode) => void,
         startReviewOfDeck: (deck: Deck) => void,
-        closeModal?: () => void,
     ) {
         // Build ui
         this.containerEl = parentEl.createDiv();
         this.containerEl.addClasses(["sr-container", "sr-deck-container", "sr-is-hidden"]);
 
-        this.deckListHeader = new DeckListHeaderComponent(
-            this.containerEl,
-            changeReviewMode,
-            closeModal,
-        );
+        this.deckListHeader = new DeckListHeaderComponent(this.containerEl, changeReviewMode);
 
         this.deckList = new DeckListComponent(this.containerEl, startReviewOfDeck);
     }

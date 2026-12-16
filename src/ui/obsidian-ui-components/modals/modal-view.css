@@ -11,14 +11,8 @@
     padding: 0;
 }
 
-#sr-modal-view .modal-close-button,
 #sr-modal-view .modal-header {
     display: none;
-}
-
-/* In the card view, Obsidian's native close button replaces the plugin's own */
-#sr-modal-view:has(.sr-card-container:not(.sr-is-hidden)) .modal-close-button {
-    display: block;
 }
 
 body:not(.is-mobile) #sr-modal-view {
