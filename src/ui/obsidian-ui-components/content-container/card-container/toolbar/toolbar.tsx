@@ -9,7 +9,6 @@ import CardMenuButtonComponent from "src/ui/obsidian-ui-components/content-conta
 import EditButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/toolbar/toolbar-buttons/edit-button";
 import ResetButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/toolbar/toolbar-buttons/reset-button";
 import SkipButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/toolbar/toolbar-buttons/skip-button";
-import ModalCloseButtonComponent from "src/ui/obsidian-ui-components/content-container/modal-close-button";
 import EmulatedPlatform from "src/utils/platform-detector";
 
 export default class CardToolbarComponent {
@@ -106,15 +105,6 @@ export default class CardToolbarComponent {
                 ? ["mod-raised", "sr-extended-menu-button"]
                 : ["clickable-icon", "sr-extended-menu-button"],
         );
-
-        // If we don't have a close modal, we don't need the close button
-        if (closeModal === undefined) return;
-
-        const closeButtonClasses = [
-            EmulatedPlatform().isPhone || Platform.isPhone ? "mod-raised" : "clickable-icon",
-        ];
-
-        new ModalCloseButtonComponent(this.toolbar, closeModal, closeButtonClasses);
     }
 
     /**
