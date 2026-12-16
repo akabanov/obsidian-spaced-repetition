@@ -69,6 +69,7 @@ export interface SRSettings {
     showDeleteButtonInFileMenu: boolean;
     openViewInNewTab: boolean;
     useCustomHotkeys: boolean;
+    ankiStyleReviewKeys: boolean;
     useCalloutsForSchedulingComments: boolean;
 
     // algorithm
@@ -159,6 +160,7 @@ export const DEFAULT_SETTINGS: SRSettings = {
     openViewInNewTab: false,
     openViewInNewTabMobile: false,
     useCustomHotkeys: false,
+    ankiStyleReviewKeys: false,
     useCalloutsForSchedulingComments: false,
 
     // algorithm

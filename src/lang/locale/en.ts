@@ -281,6 +281,9 @@ const en: IBaseLocale = {
     SCHEDULING_DATA_ALL_DELETION_IN_PROGRESS: "Scheduling data deletion in progress...",
     SCHEDULING_DATA_HAS_BEEN_DELETED:
         "Scheduling data has been deleted from all notes and flashcards.",
+    ANKI_STYLE_REVIEW_KEYS: "Anki-style review keys",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "Use 1-2-3-4 for Again, Hard, Good and Easy (and 0 to reset the card). When disabled: 0 resets the card, 1 is Hard, 2 is Good and 3 is Easy. Has no effect when custom hotkeys are enabled.",
     USE_CUSTOM_HOTKEYS: "Use custom hotkeys",
     USE_CUSTOM_HOTKEYS_DESC:
         "Enable custom hotkeys for the review cards commands. The default hotkeys wont be active after enabling this. Custom hotkeys can only be used when using the 'Open in new tab' option.",

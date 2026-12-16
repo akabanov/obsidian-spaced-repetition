@@ -169,10 +169,11 @@ Question6 (in deckA)::Answer6
 
 - `Space/Enter` => 显示答案
 - `0` => 重置进度 (等价于 Anki 中的 `Again`)
-- `1` => 标记为 `Again`
-- `2` => 标记为 `Hard`
-- `3` 或 `Space` => 标记为 `Good`
-- `4` => 标记为 `Easy`
+- `1` => 标记为 `Hard`
+- `2` 或 `Space` => 标记为 `Good`
+- `3` => 标记为 `Easy`
+
+启用设置中的 "Anki-style review keys" 后，按键变为：`1` => `Again`，`2` => `Hard`，`3` 或 `Space` => `Good`，`4` => `Easy`。
 
 ### 上下文
 

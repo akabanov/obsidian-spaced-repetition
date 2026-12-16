@@ -225,6 +225,8 @@ export interface IBaseLocale {
     CONFIRM: string;
     SCHEDULING_DATA_ALL_DELETION_IN_PROGRESS: string;
     SCHEDULING_DATA_HAS_BEEN_DELETED: string;
+    ANKI_STYLE_REVIEW_KEYS: string;
+    ANKI_STYLE_REVIEW_KEYS_DESC: string;
     USE_CUSTOM_HOTKEYS: string;
     USE_CUSTOM_HOTKEYS_DESC: string;
 

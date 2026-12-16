@@ -103,6 +103,19 @@ export class UIPreferencesPage extends SettingsPage {
             })
             .addSetting((setting: Setting) => {
                 setting
+                    .setName(t("ANKI_STYLE_REVIEW_KEYS"))
+                    .setDesc(t("ANKI_STYLE_REVIEW_KEYS_DESC"))
+                    .addToggle((toggle) =>
+                        toggle
+                            .setValue(this.settingsManager.settings.ankiStyleReviewKeys)
+                            .onChange(async (value) => {
+                                this.settingsManager.settings.ankiStyleReviewKeys = value;
+                                await this.settingsManager.save();
+                            }),
+                    );
+            })
+            .addSetting((setting: Setting) => {
+                setting
                     .setName(t("ENABLE_FILE_MENU_REVIEW_OPTIONS"))
                     .setDesc(t("ENABLE_FILE_MENU_REVIEW_OPTIONS_DESC"))
                     .addToggle((toggle) =>

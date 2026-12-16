@@ -74,6 +74,13 @@ To review faster, use the following keyboard shortcuts:
 
 - `Space/Enter` => Show answer
 - `0` => Reset card's progress (Sorta like `Again` in Anki)
+- `1` => Review as `Hard`
+- `2` => Review as `Good`
+- `3` => Review as `Easy`
+
+If you prefer Anki's layout, enable "Anki-style review keys" in the settings. The keys then become:
+
+- `0` => Reset card's progress
 - `1` => Review as `Again`
 - `2` => Review as `Hard`
 - `3` => Review as `Good`

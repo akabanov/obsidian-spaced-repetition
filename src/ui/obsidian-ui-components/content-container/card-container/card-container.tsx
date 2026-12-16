@@ -76,6 +76,7 @@ export class CardContainer {
         this.view.addClasses(["sr-container", "sr-card-container", "sr-is-hidden"]);
 
         this.setCustomHotKeyState(settings.useCustomHotkeys);
+        this.view.toggleClass("sr-anki-keys", settings.ankiStyleReviewKeys);
 
         this.toolbar = new CardToolbarComponent(
             this.view,
@@ -344,6 +345,7 @@ export class CardContainer {
         determineButtonSchedule: (response: ReviewResponse) => RepItemScheduleInfo | null,
     ) {
         this.setCustomHotKeyState(settings.useCustomHotkeys);
+        this.view.toggleClass("sr-anki-keys", settings.ankiStyleReviewKeys);
         this.cardState = sessionData.cardData.currentCardState;
 
         this.toolbar.setResetButtonDisabled(false);
@@ -406,6 +408,8 @@ export class CardContainer {
             return;
         }
 
+        const ankiKeys = this.plugin.dataManager.data.settings.ankiStyleReviewKeys;
+
         const consumeKeyEvent = () => {
             e.preventDefault();
             e.stopPropagation();
@@ -436,7 +440,9 @@ export class CardContainer {
                 if (this.cardState !== CardState.Back) {
                     break;
                 }
-                void this.processReviewHandler(ReviewResponse.Again);
+                void this.processReviewHandler(
+                    ankiKeys ? ReviewResponse.Again : ReviewResponse.Hard,
+                );
                 consumeKeyEvent();
                 break;
             case "Numpad2":
@@ -444,7 +450,9 @@ export class CardContainer {
                 if (this.cardState !== CardState.Back) {
                     break;
                 }
-                void this.processReviewHandler(ReviewResponse.Hard);
+                void this.processReviewHandler(
+                    ankiKeys ? ReviewResponse.Hard : ReviewResponse.Good,
+                );
                 consumeKeyEvent();
                 break;
             case "Numpad3":
@@ -452,12 +460,14 @@ export class CardContainer {
                 if (this.cardState !== CardState.Back) {
                     break;
                 }
-                void this.processReviewHandler(ReviewResponse.Good);
+                void this.processReviewHandler(
+                    ankiKeys ? ReviewResponse.Good : ReviewResponse.Easy,
+                );
                 consumeKeyEvent();
                 break;
             case "Numpad4":
             case "Digit4":
-                if (this.cardState !== CardState.Back) {
+                if (this.cardState !== CardState.Back || !ankiKeys) {
                     break;
                 }
                 void this.processReviewHandler(ReviewResponse.Easy);
