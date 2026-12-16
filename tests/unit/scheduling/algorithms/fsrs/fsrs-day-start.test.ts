@@ -109,8 +109,7 @@ describe("elapsed days are counted in logical days", () => {
         const input = reviewCard("2026-12-15T21:00:00", 1, "2026-12-14T21:00:00").toFsrsCardInput();
         const aligned = alignElapsedDaysToLogicalDays(input, globalDateProvider.now);
         expect(aligned.elapsed_days).toBe(1);
-        const gapDays =
-            (globalDateProvider.now.valueOf() - +new Date(aligned.last_review)) / 864e5;
+        const gapDays = (globalDateProvider.now.valueOf() - +new Date(aligned.last_review)) / 864e5;
         expect(gapDays).toBe(1);
     });
 
