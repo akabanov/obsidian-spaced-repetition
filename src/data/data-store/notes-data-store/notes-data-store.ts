@@ -1,4 +1,8 @@
-import { MULTI_SCHEDULING_EXTRACTOR, SM2_SCHEDULE_INFO_EXTRACTOR } from "src/data/constants";
+import {
+    MULTI_SCHEDULING_EXTRACTOR,
+    SM2_SCHEDULE_INFO_EXTRACTOR,
+    SR_METADATA_CALLOUT_WITH_COMMENT_FINDER,
+} from "src/data/constants";
 import { IDataStore, StorageType } from "src/data/data-store/base/data-store";
 import { IFileModifier } from "src/data/data-store/base/file-modifier";
 import { RepItemStorageInfo } from "src/data/data-store/base/rep-item-storage-info";
@@ -6,7 +10,7 @@ import { Question } from "src/data/data-structures/card/questions/question";
 import { SRSettings } from "src/data/settings";
 import { RepItemScheduleInfo } from "src/scheduling/algorithms/base/rep-item-schedule-info";
 import { CommentParser } from "src/utils/comment-parser";
-import { MultiLineTextFinder } from "src/utils/strings";
+import { countLines, MultiLineTextFinder } from "src/utils/strings";
 
 export class NotesDataStore implements IDataStore {
     public readonly storageType = StorageType.NOTES;
@@ -68,7 +72,9 @@ export class NotesDataStore implements IDataStore {
      * @returns
      */
     removeScheduleInfo(questionText: string): string {
-        return questionText.replace(/<!--SR:.+-->/gm, "");
+        return questionText
+            .replace(SR_METADATA_CALLOUT_WITH_COMMENT_FINDER, "")
+            .replace(/<!--SR:.+?-->/g, "");
     }
 
     /**
@@ -103,11 +109,16 @@ export class NotesDataStore implements IDataStore {
     async delete(question: Question): Promise<void> {
         const fileText: string = await question.note.file.read();
         const originalText: string = question.questionText.original;
-        const newText = MultiLineTextFinder.findAndReplace(fileText, originalText, "");
+        const leftOver: string = question.getTextLeftAfterDeletion();
+        const newText = MultiLineTextFinder.findAndReplace(fileText, originalText, leftOver);
 
         // Only write if note hasn't changed
-        if (newText) {
+        if (newText !== null) {
             await question.note.file.write(newText);
+            question.note.shiftLineNumbers(
+                question,
+                countLines(leftOver) - countLines(originalText),
+            );
         }
     }
 }

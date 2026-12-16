@@ -14,7 +14,13 @@ import {
 import { SRSettings } from "src/data/settings";
 import { Note } from "src/note/note";
 import { ParsedQuestionInfo } from "src/parser";
-import { cyrb53, MultiLineTextFinder, stringTrimStart, TextDirection } from "src/utils/strings";
+import {
+    countLines,
+    cyrb53,
+    MultiLineTextFinder,
+    stringTrimStart,
+    TextDirection,
+} from "src/utils/strings";
 
 export enum CardType {
     SingleLineBasic,
@@ -154,6 +160,7 @@ export class QuestionText {
             // actualQuestion - Question [whitespace blockId]
             let postTopicPathWs: string;
             [postTopicPathWs, actualQuestion] = stringTrimStart(cardText3);
+            actualQuestion = actualQuestion.trimEnd();
             if (!settings.convertFoldersToDecks) {
                 topicPathWithWs = new TopicPathWithWs(topicPath, preTopicPathWs, postTopicPathWs);
             }
@@ -286,6 +293,10 @@ export class Question {
 
         let newText = MultiLineTextFinder.findAndReplace(noteText, originalText, replacementText);
         if (newText) {
+            this.note?.shiftLineNumbers(
+                this,
+                countLines(replacementText) - countLines(originalText),
+            );
             // Don't support changing the textDirection setting
             this.questionText = QuestionText.create(
                 replacementText,
@@ -310,6 +321,19 @@ export class Question {
         const newText: string = this.updateQuestionWithinNoteText(fileText, settings);
         await this.note.file.write(newText);
         this.hasChanged = false;
+    }
+
+    /**
+     * The text that should remain in the note when this question is deleted.
+     *
+     * A multi-line card directly below a tag-only line (e.g. "#flashcards\nQ\n?\nA") has that
+     * line as part of its text; the tag is usually a note-level tag that other cards depend on,
+     * so it must survive the deletion of just this card.
+     */
+    getTextLeftAfterDeletion(): string {
+        const original = this.questionText.original;
+        const match = original.match(/^[ \t]*(?:#[^\s#]+[ \t]*)+(?=\r?\n)/);
+        return match ? match[0].trimEnd() : "";
     }
 
     formatTopicPathList(): string {

@@ -3,6 +3,7 @@ import { App, ButtonComponent, Modal } from "obsidian";
 
 import { Card } from "src/data/data-structures/card/card";
 import { CardType } from "src/data/data-structures/card/questions/question";
+import { CardFrontBackUtil } from "src/data/data-structures/card/questions/question-type";
 import { SRSettings } from "src/data/settings";
 import { t } from "src/lang/helpers";
 import { TextDirection } from "src/utils/strings";
@@ -63,21 +64,17 @@ export class FlashcardEditModal extends Modal {
         this.cardType = this.currentCard.question.questionType;
         this.separator = this.getSeparatorFromCardType(this.cardType, settings);
 
-        if (this.separator !== null) {
-            this.textFront = this.currentCard.question.questionText.actualQuestion.split(
-                this.separator,
-            )[0];
-            this.textBack = this.currentCard.question.questionText.actualQuestion.split(
-                this.separator,
-            )[1];
-
-            if (
-                this.cardType === CardType.MultiLineBasic ||
-                this.cardType === CardType.MultiLineReversed
-            ) {
-                this.textBack = this.textBack.trimStart();
-                this.textFront = this.textFront.trimEnd();
-            }
+        const parts =
+            this.separator !== null
+                ? CardFrontBackUtil.split(this.cardType, this.modalText, settings)
+                : null;
+        if (this.separator !== null && parts === null) {
+            // Separator not found in the text: don't drop anything, edit the raw text instead
+            this.separator = null;
+        }
+        if (parts !== null) {
+            this.textFront = parts.front;
+            this.textBack = parts.back;
         } else {
             this.textFront = this.modalText;
             this.textBack = "";

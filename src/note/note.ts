@@ -21,6 +21,24 @@ export class Note {
         questionList.forEach((question) => (question.note = this));
     }
 
+    /**
+     * Keeps the line numbers of the questions in sync with the file after the text of
+     * `changed` grew/shrank by `lineDelta` lines (e.g. an <!--SR:...--> comment was inserted
+     * on its own line, or the question was deleted).
+     */
+    shiftLineNumbers(changed: Question, lineDelta: number): void {
+        if (lineDelta === 0) return;
+        const oldLastLine = changed.parsedQuestionInfo.lastLineNum;
+        for (const q of this.questionList) {
+            if (q === changed) continue;
+            if (q.parsedQuestionInfo.firstLineNum > oldLastLine) {
+                q.parsedQuestionInfo.firstLineNum += lineDelta;
+                q.parsedQuestionInfo.lastLineNum += lineDelta;
+            }
+        }
+        changed.parsedQuestionInfo.lastLineNum += lineDelta;
+    }
+
     appendCardsToDeck(deck: Deck): void {
         for (const question of this.questionList) {
             for (const card of question.cards) {

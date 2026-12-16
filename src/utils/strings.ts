@@ -217,6 +217,10 @@ export function parseObsidianFrontmatterTag(tagStr: string | null): string[] {
     return result;
 }
 
+export function countLines(text: string): number {
+    return text.split("\n").length;
+}
+
 export class MultiLineTextFinder {
     static findAndReplace(
         sourceText: string,
@@ -249,15 +253,16 @@ export class MultiLineTextFinder {
         const maxSearchIdx: number = searchText.length - 1;
         for (let sourceIdx = 0; sourceIdx < sourceText.length; sourceIdx++) {
             const sourceLine: string = sourceText[sourceIdx].trim();
-            const searchLine: string = searchText[searchIdx].trim();
-            if (searchLine === sourceLine) {
+            if (searchText[searchIdx].trim() !== sourceLine) {
+                // Partial match failed: restart, but the current line may itself begin a match
+                searchIdx = 0;
+            }
+            if (searchText[searchIdx].trim() === sourceLine) {
                 if (searchIdx === maxSearchIdx) {
                     result = sourceIdx - searchIdx;
                     break;
                 }
                 searchIdx++;
-            } else {
-                searchIdx = 0;
             }
         }
         return result;

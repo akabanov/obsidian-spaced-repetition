@@ -18,6 +18,9 @@ export const OBSIDIAN_TAG_AT_STARTOFLINE_REGEX = /^#[^\s#]+/gi;
 export const OBSIDIAN_BLOCK_ID_ENDOFLINE_REGEX = / (\^[a-zA-Z0-9-]+)$/;
 export const SR_DATA_ID_TAG = "^sr-data-id-";
 export const SR_METADATA_CALLOUT = "> [!sr|card-metadata]";
+// The whole metadata callout wrapping a schedule comment (and the whitespace before it)
+export const SR_METADATA_CALLOUT_WITH_COMMENT_FINDER =
+    /\s*> \[!sr\|card-metadata\][ \t]*\n>[ \t]*<!--SR:.+?-->/g;
 
 export const PREFERRED_DATE_FORMAT = "YYYY-MM-DD";
 export const ALLOWED_DATE_FORMATS = [PREFERRED_DATE_FORMAT, "DD-MM-YYYY", "ddd MMM DD YYYY"];

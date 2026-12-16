@@ -24,6 +24,52 @@ export class CardFrontBackUtil {
         const handler: IQuestionTypeHandler = QuestionTypeFactory.create(questionType);
         return handler.expand(questionText, settings);
     }
+
+    /**
+     * Splits the text of a (non-cloze) question into its front and back exactly as the parser
+     * does (first single-line separator / first separator line for multi-line cards).
+     * Returns null for cloze cards, or if the separator can't be found.
+     */
+    static split(
+        questionType: CardType,
+        questionText: string,
+        settings: SRSettings,
+    ): CardTextSplit | null {
+        let found: boolean;
+        switch (questionType) {
+            case CardType.SingleLineBasic:
+                found = questionText.includes(settings.singleLineCardSeparator);
+                break;
+            case CardType.SingleLineReversed:
+                found = questionText.includes(settings.singleLineReversedCardSeparator);
+                break;
+            case CardType.MultiLineBasic:
+                found =
+                    findLineIndexOfSearchStringIgnoringWs(
+                        questionText.split("\n"),
+                        settings.multilineCardSeparator,
+                    ) >= 0;
+                break;
+            case CardType.MultiLineReversed:
+                found =
+                    findLineIndexOfSearchStringIgnoringWs(
+                        questionText.split("\n"),
+                        settings.multilineReversedCardSeparator,
+                    ) >= 0;
+                break;
+            default:
+                return null;
+        }
+        if (!found) return null;
+
+        const { front, back } = CardFrontBackUtil.expand(questionType, questionText, settings)[0];
+        return { front, back };
+    }
+}
+
+export interface CardTextSplit {
+    front: string;
+    back: string;
 }
 
 export interface IQuestionTypeHandler {
