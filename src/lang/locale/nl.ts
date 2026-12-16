@@ -296,6 +296,9 @@ const nl: IBaseLocale = {
     CHECK_ROADMAP: 'Check out the <a href="${roadMapUrl}">roadmap</a> for upcoming features.',
     CHECK_DEV_NEWS:
         'Check out the <a href="${devNewsUrl}">dev news</a> for the latest development news.',
+    ANKI_STYLE_REVIEW_KEYS: "Anki-stijl beoordelingstoetsen",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "Gebruik 1-2-3-4 voor Opnieuw, Moeilijk, Goed en Gemakkelijk (en 0 om de kaart te resetten). Wanneer uitgeschakeld: 0 reset de kaart, 1 is Moeilijk, 2 is Goed en 3 is Gemakkelijk. Heeft geen effect wanneer aangepaste sneltoetsen zijn ingeschakeld.",
 };
 
 export default nl;

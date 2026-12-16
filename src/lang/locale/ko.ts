@@ -284,6 +284,9 @@ const ko: IBaseLocale = {
     CHECK_ROADMAP: 'Check out the <a href="${roadMapUrl}">roadmap</a> for upcoming features.',
     CHECK_DEV_NEWS:
         'Check out the <a href="${devNewsUrl}">dev news</a> for the latest development news.',
+    ANKI_STYLE_REVIEW_KEYS: "Anki 스타일 리뷰 키",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "1-2-3-4 키로 Again, 어려움(Hard), 좋음(Good), 쉬움(Easy)을 선택합니다 (0 키는 카드를 초기화합니다). 비활성화하면: 0 키는 카드를 초기화하고, 1은 어려움(Hard), 2는 좋음(Good), 3은 쉬움(Easy)입니다. 사용자 지정 단축키가 활성화되어 있으면 적용되지 않습니다.",
 };
 
 export default ko;

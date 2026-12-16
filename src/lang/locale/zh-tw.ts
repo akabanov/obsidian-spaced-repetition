@@ -269,6 +269,9 @@ const zhTW: IBaseLocale = {
     CHECK_ROADMAP: 'Check out the <a href="${roadMapUrl}">roadmap</a> for upcoming features.',
     CHECK_DEV_NEWS:
         'Check out the <a href="${devNewsUrl}">dev news</a> for the latest development news.',
+    ANKI_STYLE_REVIEW_KEYS: "Anki 風格的復習快捷鍵",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "使用 1-2-3-4 分別代表 Again、較難、記得和簡單（0 重置卡片）。停用時：0 重置卡片，1 為較難，2 為記得，3 為簡單。啟用自訂快捷鍵時無效。",
 };
 
 export default zhTW;

@@ -286,6 +286,9 @@ const ja: IBaseLocale = {
     CHECK_ROADMAP: 'Check out the <a href="${roadMapUrl}">roadmap</a> for upcoming features.',
     CHECK_DEV_NEWS:
         'Check out the <a href="${devNewsUrl}">dev news</a> for the latest development news.',
+    ANKI_STYLE_REVIEW_KEYS: "Anki形式のレビューキー",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "1-2-3-4 で Again、Hard、Good、Easy を選択します（0 でカードをリセット）。無効の場合: 0 でカードをリセット、1 は Hard、2 は Good、3 は Easy です。カスタムホットキーが有効な場合は効果がありません。",
 };
 
 export default ja;

@@ -293,6 +293,9 @@ const it: IBaseLocale = {
     CHECK_ROADMAP: 'Check out the <a href="${roadMapUrl}">roadmap</a> for upcoming features.',
     CHECK_DEV_NEWS:
         'Check out the <a href="${devNewsUrl}">dev news</a> for the latest development news.',
+    ANKI_STYLE_REVIEW_KEYS: "Tasti di ripasso in stile Anki",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "Usa 1-2-3-4 per Again, Difficile, Buono e Facile (e 0 per reimpostare la scheda). Quando disabilitato: 0 reimposta la scheda, 1 è Difficile, 2 è Buono e 3 è Facile. Non ha effetto quando sono attivi i tasti di scelta rapida personalizzati.",
 };
 
 export default it;

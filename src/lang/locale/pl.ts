@@ -288,6 +288,9 @@ const pl: IBaseLocale = {
     CHECK_ROADMAP: 'Check out the <a href="${roadMapUrl}">roadmap</a> for upcoming features.',
     CHECK_DEV_NEWS:
         'Check out the <a href="${devNewsUrl}">dev news</a> for the latest development news.',
+    ANKI_STYLE_REVIEW_KEYS: "Klawisze przeglądu w stylu Anki",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "Użyj 1-2-3-4 dla Again, Trudne, Średnio Trudne i Łatwe (oraz 0, aby zresetować kartę). Gdy wyłączone: 0 resetuje kartę, 1 to Trudne, 2 to Średnio Trudne, a 3 to Łatwe. Nie ma wpływu, gdy włączone są własne skróty klawiszowe.",
 };
 
 export default pl;

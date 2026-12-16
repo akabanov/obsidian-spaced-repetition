@@ -286,6 +286,9 @@ const tr: IBaseLocale = {
     CHECK_ROADMAP: 'Check out the <a href="${roadMapUrl}">roadmap</a> for upcoming features.',
     CHECK_DEV_NEWS:
         'Check out the <a href="${devNewsUrl}">dev news</a> for the latest development news.',
+    ANKI_STYLE_REVIEW_KEYS: "Anki tarzı inceleme tuşları",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "1-2-3-4 tuşları Tekrar, Zor, Orta ve Kolay için kullanılır (0 kartı sıfırlar). Devre dışıyken: 0 kartı sıfırlar, 1 Zor, 2 Orta ve 3 Kolay'dır. Özel kısayollar etkinken etkisizdir.",
 };
 
 export default tr;

@@ -290,6 +290,9 @@ const es: IBaseLocale = {
     CHECK_ROADMAP: 'Check out the <a href="${roadMapUrl}">roadmap</a> for upcoming features.',
     CHECK_DEV_NEWS:
         'Check out the <a href="${devNewsUrl}">dev news</a> for the latest development news.',
+    ANKI_STYLE_REVIEW_KEYS: "Teclas de revisión estilo Anki",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "Usa 1-2-3-4 para Otra vez, Difícil, Bien y Fácil (y 0 para reiniciar la tarjeta). Cuando está desactivado: 0 reinicia la tarjeta, 1 es Difícil, 2 es Bien y 3 es Fácil. No tiene efecto cuando las teclas rápidas personalizadas están activadas.",
 };
 
 export default es;

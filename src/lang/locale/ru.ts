@@ -296,6 +296,9 @@ const ru: IBaseLocale = {
     CHECK_ROADMAP: 'Check out the <a href="${roadMapUrl}">roadmap</a> for upcoming features.',
     CHECK_DEV_NEWS:
         'Check out the <a href="${devNewsUrl}">dev news</a> for the latest development news.',
+    ANKI_STYLE_REVIEW_KEYS: "Клавиши в стиле Anki",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "Используйте 1-2-3-4 для «Снова», «Сложно», «Нормально» и «Легко» (и 0 для сброса карточки). Если выключено: 0 сбрасывает карточку, 1 — «Сложно», 2 — «Нормально», 3 — «Легко». Не действует, если включены пользовательские горячие клавиши.",
 };
 
 export default ru;

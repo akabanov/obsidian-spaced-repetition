@@ -290,6 +290,9 @@ const ptBR: IBaseLocale = {
     CHECK_ROADMAP: 'Check out the <a href="${roadMapUrl}">roadmap</a> for upcoming features.',
     CHECK_DEV_NEWS:
         'Check out the <a href="${devNewsUrl}">dev news</a> for the latest development news.',
+    ANKI_STYLE_REVIEW_KEYS: "Teclas de revisão estilo Anki",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "Use 1-2-3-4 para De novo, Difícil, OK e Fácil (e 0 para redefinir o cartão). Quando desativado: 0 redefine o cartão, 1 é Difícil, 2 é OK e 3 é Fácil. Não tem efeito quando atalhos personalizados estão ativados.",
 };
 
 export default ptBR;

@@ -290,6 +290,9 @@ const fr: IBaseLocale = {
     CHECK_ROADMAP: 'Check out the <a href="${roadMapUrl}">roadmap</a> for upcoming features.',
     CHECK_DEV_NEWS:
         'Check out the <a href="${devNewsUrl}">dev news</a> for the latest development news.',
+    ANKI_STYLE_REVIEW_KEYS: "Touches de révision de type Anki",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "Utilisez 1-2-3-4 pour Encore, Difficile, Correct et Facile (et 0 pour remettre la carte à zéro). Désactivé : 0 remet la carte à zéro, 1 est Difficile, 2 est Correct et 3 est Facile. Sans effet lorsque les raccourcis personnalisés sont activés.",
 };
 
 export default fr;

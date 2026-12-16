@@ -286,6 +286,9 @@ const zhCN: IBaseLocale = {
     CHECK_ROADMAP: 'Check out the <a href="${roadMapUrl}">roadmap</a> for upcoming features.',
     CHECK_DEV_NEWS:
         'Check out the <a href="${devNewsUrl}">dev news</a> for the latest development news.',
+    ANKI_STYLE_REVIEW_KEYS: "Anki 风格的复习快捷键",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "使用 1-2-3-4 分别表示 Again、较难、记得和简单（0 用于重置卡片）。禁用时：0 重置卡片，1 为较难，2 为记得，3 为简单。启用自定义快捷键时此设置无效。",
 };
 
 export default zhCN;

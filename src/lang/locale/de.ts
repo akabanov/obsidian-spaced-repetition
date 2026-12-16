@@ -304,6 +304,9 @@ const de: IBaseLocale = {
     CHECK_ROADMAP: 'Check out the <a href="${roadMapUrl}">roadmap</a> for upcoming features.',
     CHECK_DEV_NEWS:
         'Check out the <a href="${devNewsUrl}">dev news</a> for the latest development news.',
+    ANKI_STYLE_REVIEW_KEYS: "Bewertungstasten im Anki-Stil",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "Verwende 1-2-3-4 für Nochmal, Schwer, Gut und Einfach (und 0, um die Karte zurückzusetzen). Wenn deaktiviert: 0 setzt die Karte zurück, 1 ist Schwer, 2 ist Gut und 3 ist Einfach. Hat keine Wirkung, wenn benutzerdefinierte Tastenkürzel aktiviert sind.",
 };
 
 export default de;

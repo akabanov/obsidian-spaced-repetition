@@ -289,6 +289,9 @@ const uk: IBaseLocale = {
     CHECK_ROADMAP: 'Check out the <a href="${roadMapUrl}">roadmap</a> for upcoming features.',
     CHECK_DEV_NEWS:
         'Check out the <a href="${devNewsUrl}">dev news</a> for the latest development news.',
+    ANKI_STYLE_REVIEW_KEYS: "Клавіші перегляду в стилі Anki",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "Використовувати 1-2-3-4 для Знову, Важко, Добре та Легко (і 0 для скидання картки). Якщо вимкнено: 0 скидає картку, 1 — Важко, 2 — Добре, 3 — Легко. Не діє, якщо увімкнено власні гарячі клавіші.",
 };
 
 export default uk;

@@ -282,6 +282,9 @@ const cz: IBaseLocale = {
     CHECK_ROADMAP: 'Check out the <a href="${roadMapUrl}">roadmap</a> for upcoming features.',
     CHECK_DEV_NEWS:
         'Check out the <a href="${devNewsUrl}">dev news</a> for the latest development news.',
+    ANKI_STYLE_REVIEW_KEYS: "Klávesy v stylu Anki",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "Používat 1-2-3-4 pro Znovu, Těžké, Dobré a Jednoduché (a 0 pro resetování karty). Když je vypnuto: 0 resetuje kartu, 1 je Těžké, 2 je Dobré a 3 je Jednoduché. Nemá vliv, pokud jsou zapnuté vlastní klávesové zkratky.",
 };
 
 export default cz;

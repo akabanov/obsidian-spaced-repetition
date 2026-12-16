@@ -190,6 +190,9 @@ const ar: IBaseLocale = {
     CHECK_ROADMAP: 'Check out the <a href="${roadMapUrl}">roadmap</a> for upcoming features.',
     CHECK_DEV_NEWS:
         'Check out the <a href="${devNewsUrl}">dev news</a> for the latest development news.',
+    ANKI_STYLE_REVIEW_KEYS: "مفاتيح المراجعة بأسلوب Anki",
+    ANKI_STYLE_REVIEW_KEYS_DESC:
+        "استخدم 1-2-3-4 لـ إعادة و صعب و جيد و سهل (و 0 لإعادة تعيين البطاقة). عند التعطيل: 0 يعيد تعيين البطاقة، و1 صعب، و2 جيد، و3 سهل. لا تأثير لهذا الخيار عند تفعيل الاختصارات المخصصة.",
 };
 
 export default ar;
