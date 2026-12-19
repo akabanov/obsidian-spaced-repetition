@@ -98,6 +98,7 @@ export class UIPreferencesPage extends SettingsPage {
                                     this.plugin.commandManager.removeCustomHotkeys();
                                 }
                                 await this.settingsManager.save();
+                                this.display();
                             }),
                     );
             })
@@ -108,6 +109,7 @@ export class UIPreferencesPage extends SettingsPage {
                     .addToggle((toggle) =>
                         toggle
                             .setValue(this.settingsManager.settings.ankiStyleReviewKeys)
+                            .setDisabled(this.settingsManager.settings.useCustomHotkeys)
                             .onChange(async (value) => {
                                 this.settingsManager.settings.ankiStyleReviewKeys = value;
                                 await this.settingsManager.save();

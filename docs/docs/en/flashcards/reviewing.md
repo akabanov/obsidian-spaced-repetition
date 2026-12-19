@@ -85,6 +85,7 @@ If you prefer Anki's layout, enable "Anki-style review keys" in the settings. Th
 - `2` => Review as `Hard`
 - `3` => Review as `Good`
 - `4` => Review as `Easy`
+- `Space/Enter` => Show answer, then review as `Good`
 
 ---
 
