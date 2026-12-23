@@ -46,6 +46,7 @@ export class CardContainer {
     private skipCardHandler: () => void;
     private showAnswerHandler: () => void;
     private jumpToCardHandler: () => Promise<void>;
+    private editCardHandler: () => void;
 
     constructor(
         app: App,
@@ -70,6 +71,7 @@ export class CardContainer {
         this.skipCardHandler = skipCardHandler;
         this.showAnswerHandler = showAnswerHandler;
         this.jumpToCardHandler = jumpToCurrentCardHandler;
+        this.editCardHandler = editCardHandler;
 
         // Build ui
         this.view = parentEl.createDiv();
@@ -391,6 +393,14 @@ export class CardContainer {
         this.response.againButton.buttonEl.focus();
     }
 
+    /**
+     * Whether another dialog is open on top of the card view
+     */
+    private _isCoveredByModal(): boolean {
+        const modals = activeDocument.querySelectorAll(".modal-container");
+        return modals.length > 0 && !modals[modals.length - 1].contains(this.view);
+    }
+
     private _keydownHandler = (e: KeyboardEvent) => {
         if (!this.plugin.isInitialized) throw new Error("SR plugin or data not initialized!!!");
         if (this.plugin.uiManager === null) throw new Error("UI manager not initialized!!!");
@@ -416,6 +426,15 @@ export class CardContainer {
         };
 
         switch (e.code) {
+            case "KeyE":
+                // Plain E only: Ctrl/Cmd+E and the like belong to Obsidian
+                if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || this._isCoveredByModal()) {
+                    break;
+                }
+                this.editCardHandler();
+                // Also keeps the "e" out of the editor's text area, which takes focus right away
+                consumeKeyEvent();
+                break;
             case "KeyS":
                 this.skipCardHandler();
                 consumeKeyEvent();
