@@ -18,6 +18,7 @@ const en: IBaseLocale = {
     TOTAL: "Total",
     BACK: "Back",
     SKIP: "Skip",
+    SKIP_TOOLTIP: "Skip: hidden until you reopen review (schedule unchanged)",
     EDIT_CARD: "Edit Card",
     RESET_CARD_PROGRESS: "Reset card's progress",
     HARD: "Hard",

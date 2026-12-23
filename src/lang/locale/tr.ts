@@ -14,6 +14,7 @@ const tr: IBaseLocale = {
     TOTAL_CARDS: "Toplam Kartlar",
     BACK: "Geri",
     SKIP: "Atla",
+    SKIP_TOOLTIP: "Atla: tekrarı yeniden açana kadar gizlenir (zamanlama değişmez)",
     EDIT_CARD: "Kartı Düzenle",
     RESET_CARD_PROGRESS: "Kartın ilerlemesini sıfırla",
     HARD: "Zor",

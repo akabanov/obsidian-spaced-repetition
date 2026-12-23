@@ -5,8 +5,12 @@ import { Deck } from "src/data/data-structures/deck/deck";
 import { DeckStats } from "src/scheduling/flashcard-review-sequencer";
 import DeckInfoComponent from "src/ui/obsidian-ui-components/content-container/card-container/toolbar/deck-info/deck-info";
 import BackButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/toolbar/toolbar-buttons/back-button";
+import CardInfoButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/toolbar/toolbar-buttons/card-info-button";
 import CardMenuButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/toolbar/toolbar-buttons/card-menu-button";
+import DeleteButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/toolbar/toolbar-buttons/delete-button";
 import EditButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/toolbar/toolbar-buttons/edit-button";
+import JumpButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/toolbar/toolbar-buttons/jump-button";
+import OpenInBackgroundButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/toolbar/toolbar-buttons/open-in-background-button";
 import ResetButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/toolbar/toolbar-buttons/reset-button";
 import SkipButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/toolbar/toolbar-buttons/skip-button";
 import EmulatedPlatform from "src/utils/platform-detector";
@@ -15,8 +19,7 @@ export default class CardToolbarComponent {
     private toolbar: HTMLDivElement;
     private infoSection: DeckInfoComponent;
     private resetButton: ResetButtonComponent;
-    private extendedMenuButton: CardMenuButtonComponent;
-    private shortMenuButton: CardMenuButtonComponent;
+    private menuButton: CardMenuButtonComponent;
 
     public constructor(
         parentEl: HTMLElement,
@@ -49,33 +52,35 @@ export default class CardToolbarComponent {
 
         this.toolbar.createDiv().addClass("sr-flex-spacer");
 
-        new EditButtonComponent(
-            this.toolbar,
-            editClickHandler,
-            EmulatedPlatform().isPhone || Platform.isPhone ? ["mod-raised"] : ["clickable-icon"],
-        );
+        const isPhone = EmulatedPlatform().isPhone || Platform.isPhone;
+        const buttonStyle = isPhone ? "mod-raised" : "clickable-icon";
+        // Buttons with this class give way to the menu button on narrow screens
+        const actionClasses = [buttonStyle, "sr-card-action"];
+
+        new EditButtonComponent(this.toolbar, editClickHandler, actionClasses);
+        new JumpButtonComponent(this.toolbar, jumpToCurrentCard, closeModal, actionClasses);
+        if (isModal) {
+            new OpenInBackgroundButtonComponent(this.toolbar, jumpToCurrentCard, actionClasses);
+        }
+        new CardInfoButtonComponent(this.toolbar, displayCurrentCardInfoNotice, actionClasses);
+        new SkipButtonComponent(this.toolbar, skipCurrentCard, actionClasses);
+
+        this.toolbar.createDiv("sr-divider");
 
         this.resetButton = new ResetButtonComponent(
             this.toolbar,
             onOpenResetModalClick,
-            EmulatedPlatform().isPhone || Platform.isPhone ? ["mod-raised"] : ["clickable-icon"],
+            actionClasses,
         );
-        this.resetButton.setDisabled(true);
+        if (showDeleteButton) {
+            new DeleteButtonComponent(this.toolbar, deleteCurrentCard, actionClasses);
+        }
 
-        new SkipButtonComponent(
+        this.menuButton = new CardMenuButtonComponent(
             this.toolbar,
-            () => skipCurrentCard(),
-            EmulatedPlatform().isPhone || Platform.isPhone ? ["mod-raised"] : ["clickable-icon"],
-        );
-
-        this.toolbar.createDiv("sr-divider");
-
-        this.shortMenuButton = new CardMenuButtonComponent(
-            this.toolbar,
-            false, // isExtended = false
             showDeleteButton,
             isModal,
-            this.resetButton.disabled,
+            true, // isResetButtonDisabled
             deleteCurrentCard,
             editClickHandler,
             jumpToCurrentCard,
@@ -83,28 +88,10 @@ export default class CardToolbarComponent {
             skipCurrentCard,
             onOpenResetModalClick,
             closeModal,
-            EmulatedPlatform().isPhone || Platform.isPhone
-                ? ["mod-raised", "sr-short-menu-button"]
-                : ["clickable-icon", "sr-short-menu-button"],
+            [buttonStyle, "sr-card-menu-button"],
         );
 
-        this.extendedMenuButton = new CardMenuButtonComponent(
-            this.toolbar,
-            true, // isExtended = true
-            showDeleteButton,
-            isModal,
-            this.resetButton.disabled,
-            deleteCurrentCard,
-            editClickHandler,
-            jumpToCurrentCard,
-            displayCurrentCardInfoNotice,
-            skipCurrentCard,
-            onOpenResetModalClick,
-            closeModal,
-            EmulatedPlatform().isPhone || Platform.isPhone
-                ? ["mod-raised", "sr-extended-menu-button"]
-                : ["clickable-icon", "sr-extended-menu-button"],
-        );
+        this.setResetButtonDisabled(true);
     }
 
     /**
@@ -146,8 +133,9 @@ export default class CardToolbarComponent {
      * @param disabled - The disabled state
      */
     public setResetButtonDisabled(disabled: boolean) {
+        // Not the `disabled` attribute: that would also hide the button's tooltip
         this.resetButton.buttonEl.toggleClass("mod-disabled", disabled);
-        this.extendedMenuButton.setResetButtonDisabled(disabled);
-        this.shortMenuButton.setResetButtonDisabled(disabled);
+        this.resetButton.buttonEl.setAttribute("aria-disabled", String(disabled));
+        this.menuButton.setResetButtonDisabled(disabled);
     }
 }

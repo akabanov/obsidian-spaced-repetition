@@ -13,6 +13,7 @@ const cz: IBaseLocale = {
     TOTAL_CARDS: "Kartiček celkem",
     BACK: "Back",
     SKIP: "Skip",
+    SKIP_TOOLTIP: "Skip: hidden until you reopen review (schedule unchanged)",
     EDIT_CARD: "Edit Card",
     RESET_CARD_PROGRESS: "Vynulovat pokrok kartičky",
     HARD: "Těžké",

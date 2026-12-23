@@ -13,6 +13,8 @@ const fr: IBaseLocale = {
     TOTAL_CARDS: "Total de cartes",
     BACK: "Précédent",
     SKIP: "Sauter",
+    SKIP_TOOLTIP:
+        "Sauter : masquée jusqu'à la réouverture de la révision (planification inchangée)",
     EDIT_CARD: "Modifier la carte",
     RESET_CARD_PROGRESS: "Remettre à zéro le niveau de cette carte",
     HARD: "Difficile",

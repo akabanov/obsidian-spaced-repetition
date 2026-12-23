@@ -13,6 +13,7 @@ const es: IBaseLocale = {
     TOTAL_CARDS: "Tarjetas Totales",
     BACK: "Atrás",
     SKIP: "Saltar",
+    SKIP_TOOLTIP: "Saltar: oculta hasta que vuelvas a abrir el repaso (la programación no cambia)",
     EDIT_CARD: "Editar Tarjeta",
     RESET_CARD_PROGRESS: "Reiniciar progreso de la tarjeta",
     HARD: "Difícil",

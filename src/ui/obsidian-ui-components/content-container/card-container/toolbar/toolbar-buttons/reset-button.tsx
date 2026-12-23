@@ -11,7 +11,9 @@ export default class ResetButtonComponent extends SRButtonComponent {
             classNames: ["sr-reset-button", "mod-warning", ...(classNames ?? [])],
             icon: "history",
             tooltip: t("RESET_CARD_PROGRESS"),
-            onClick: onOpenResetModalClick,
+            onClick: () => {
+                if (!this.buttonEl.hasClass("mod-disabled")) onOpenResetModalClick();
+            },
         });
     }
 }

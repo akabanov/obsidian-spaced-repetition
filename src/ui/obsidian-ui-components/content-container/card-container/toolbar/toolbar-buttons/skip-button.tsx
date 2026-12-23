@@ -10,7 +10,7 @@ export default class SkipButtonComponent extends SRButtonComponent {
         super(container, {
             classNames: ["sr-skip-button", ...(classNames ?? [])],
             icon: "chevrons-right",
-            tooltip: t("SKIP"),
+            tooltip: t("SKIP_TOOLTIP"),
             onClick: () => {
                 skipClickHandler();
             },

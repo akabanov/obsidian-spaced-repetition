@@ -7,7 +7,6 @@ export default class CardMenuButtonComponent extends MenuButtonComponent {
     private isResetButtonDisabled: boolean;
     public constructor(
         container: HTMLElement,
-        isExtended: boolean,
         showDeleteButton: boolean,
         isModal: boolean,
         isResetButtonDisabled: boolean,
@@ -29,7 +28,6 @@ export default class CardMenuButtonComponent extends MenuButtonComponent {
                     cardMenu,
                     showDeleteButton,
                     isModal,
-                    isExtended,
                     editClickHandler,
                     onOpenResetModalClick,
                     skipCurrentCard,
@@ -54,7 +52,6 @@ export default class CardMenuButtonComponent extends MenuButtonComponent {
         cardMenu: Menu,
         showDeleteButton: boolean,
         isModal: boolean,
-        isExtended: boolean,
         editClickHandler: () => void,
         onOpenResetModalClick: () => void,
         skipCurrentCard: () => void,
@@ -63,30 +60,28 @@ export default class CardMenuButtonComponent extends MenuButtonComponent {
         deleteCurrentCard: () => void,
         closeModal?: () => void,
     ) {
-        if (isExtended) {
-            cardMenu.addItem((item) => {
-                item.setTitle(t("EDIT_CARD"))
-                    .setIcon("pencil")
-                    .onClick(() => {
-                        editClickHandler();
-                    });
-            });
-            cardMenu.addItem((item) => {
-                item.setTitle(t("RESET_CARD_PROGRESS"))
-                    .setIcon("reset")
-                    .onClick(() => {
-                        onOpenResetModalClick();
-                    })
-                    .setDisabled(this.isResetButtonDisabled);
-            });
-            cardMenu.addItem((item) => {
-                item.setTitle(t("SKIP"))
-                    .setIcon("chevrons-right")
-                    .onClick(() => {
-                        skipCurrentCard();
-                    });
-            });
-        }
+        cardMenu.addItem((item) => {
+            item.setTitle(t("EDIT_CARD"))
+                .setIcon("pencil")
+                .onClick(() => {
+                    editClickHandler();
+                });
+        });
+        cardMenu.addItem((item) => {
+            item.setTitle(t("RESET_CARD_PROGRESS"))
+                .setIcon("reset")
+                .onClick(() => {
+                    onOpenResetModalClick();
+                })
+                .setDisabled(this.isResetButtonDisabled);
+        });
+        cardMenu.addItem((item) => {
+            item.setTitle(t("SKIP"))
+                .setIcon("chevrons-right")
+                .onClick(() => {
+                    skipCurrentCard();
+                });
+        });
 
         if (isModal) {
             cardMenu.addItem((item) => {
@@ -99,7 +94,7 @@ export default class CardMenuButtonComponent extends MenuButtonComponent {
             });
             cardMenu.addItem((item) => {
                 item.setTitle(t("JUMP_TO_AND_CLOSE"))
-                    .setIcon("arrow-up-right")
+                    .setIcon("file-symlink")
                     .onClick(async () => {
                         await jumpToCurrentCard();
                         if (closeModal) {
@@ -110,7 +105,7 @@ export default class CardMenuButtonComponent extends MenuButtonComponent {
         } else {
             cardMenu.addItem((item) => {
                 item.setTitle(t("JUMP_TO"))
-                    .setIcon("arrow-up-right")
+                    .setIcon("file-symlink")
                     .onClick(async () => {
                         await jumpToCurrentCard();
                     });
@@ -126,7 +121,7 @@ export default class CardMenuButtonComponent extends MenuButtonComponent {
         if (showDeleteButton) {
             cardMenu.addItem((item) => {
                 item.setTitle(t("DELETE_CARD"))
-                    .setIcon("trash")
+                    .setIcon("trash-2")
                     .onClick(() => {
                         deleteCurrentCard();
                     });

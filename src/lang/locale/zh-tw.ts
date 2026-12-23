@@ -13,6 +13,7 @@ const zhTW: IBaseLocale = {
     TOTAL_CARDS: "全部卡片",
     BACK: "返回",
     SKIP: "略過",
+    SKIP_TOOLTIP: "略過：重新開啟複習前不再顯示（排程不變）",
     EDIT_CARD: "編輯卡片",
     RESET_CARD_PROGRESS: "重置卡片",
     HARD: "較難",

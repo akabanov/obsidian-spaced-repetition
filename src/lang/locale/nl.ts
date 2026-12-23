@@ -13,6 +13,7 @@ const nl: IBaseLocale = {
     TOTAL_CARDS: "Totaal aantal kaarten",
     BACK: "Terug",
     SKIP: "Overslaan",
+    SKIP_TOOLTIP: "Overslaan: verborgen tot je het herhalen opnieuw opent (planning blijft gelijk)",
     EDIT_CARD: "Kaart bewerken",
     RESET_CARD_PROGRESS: "Voortgang van kaart resetten",
     HARD: "Moeilijk",

@@ -22,11 +22,17 @@
         margin: 0;
     }
 
-    & .sr-extended-menu-button {
+    & .sr-reset-button.mod-disabled {
+        opacity: 0.4;
+        cursor: default;
+    }
+
+    & .sr-card-menu-button {
         display: none;
     }
 
-    & .sr-reset-button.mod-warning {
+    & .sr-reset-button.mod-warning,
+    & .sr-delete-button.mod-warning {
         --interactive-warning-hover: #fdf6f6;
         color: var(--text-error);
         background-color: var(--interactive-normal);
@@ -63,15 +69,12 @@
     }
 }
 
-.is-phone .sr-card-toolbar .sr-edit-button,
-.is-phone .sr-card-toolbar .sr-reset-button,
-.is-phone .sr-card-toolbar .sr-short-menu-button,
-.is-phone .sr-card-toolbar > .sr-divider,
-.is-phone .sr-card-toolbar .sr-skip-button {
+.is-phone .sr-card-toolbar .sr-card-action,
+.is-phone .sr-card-toolbar > .sr-divider {
     display: none;
 }
 
-.is-phone .sr-card-toolbar .sr-extended-menu-button {
+.is-phone .sr-card-toolbar .sr-card-menu-button {
     display: flex;
 }
 
@@ -84,16 +87,13 @@
     display: flex;
 }
 
-@container (width < 850px) {
-    .is-mobile .sr-card-toolbar .sr-edit-button,
-    .is-mobile .sr-card-toolbar .sr-reset-button,
-    .is-mobile .sr-card-toolbar .sr-short-menu-button,
-    .is-mobile .sr-card-toolbar > .sr-divider,
-    .is-mobile .sr-card-toolbar .sr-skip-button {
+@container (width < 960px) {
+    .is-mobile .sr-card-toolbar .sr-card-action,
+    .is-mobile .sr-card-toolbar > .sr-divider {
         display: none;
     }
 
-    .is-mobile .sr-card-toolbar .sr-extended-menu-button {
+    .is-mobile .sr-card-toolbar .sr-card-menu-button {
         display: flex;
     }
 
@@ -102,26 +102,23 @@
     }
 }
 
-@container (width < 730px) {
+@container (width < 840px) {
     .sr-card-toolbar {
         --deck-info-name-width: 15ch;
     }
 }
 
-@container (width < 690px) {
+@container (width < 800px) {
     .sr-card-toolbar {
         --deck-info-name-width: 20ch;
     }
 
-    .sr-card-toolbar .sr-edit-button,
-    .sr-card-toolbar .sr-reset-button,
-    .sr-card-toolbar .sr-short-menu-button,
-    .sr-card-toolbar > .sr-divider,
-    .sr-card-toolbar .sr-skip-button {
+    .sr-card-toolbar .sr-card-action,
+    .sr-card-toolbar > .sr-divider {
         display: none;
     }
 
-    .sr-card-toolbar .sr-extended-menu-button {
+    .sr-card-toolbar .sr-card-menu-button {
         display: flex;
     }
 

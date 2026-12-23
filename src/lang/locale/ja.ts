@@ -13,6 +13,7 @@ const ja: IBaseLocale = {
     TOTAL_CARDS: "カード合計",
     BACK: "Back",
     SKIP: "Skip",
+    SKIP_TOOLTIP: "Skip: hidden until you reopen review (schedule unchanged)",
     EDIT_CARD: "Edit Card",
     RESET_CARD_PROGRESS: "カードの進捗をリセット",
     HARD: "Hard",

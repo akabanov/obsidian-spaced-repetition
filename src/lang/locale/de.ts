@@ -16,6 +16,8 @@ const de: IBaseLocale = {
     TOTAL_CARDS: "Alle Karten",
     BACK: "Zurück",
     SKIP: "Überspringen",
+    SKIP_TOOLTIP:
+        "Überspringen: bis zum erneuten Öffnen der Wiederholung ausgeblendet (Zeitplan unverändert)",
     EDIT_CARD: "Karte bearbeiten",
     RESET_CARD_PROGRESS: "Kartenfortschritt zurücksetzten",
     HARD: "Schwer",

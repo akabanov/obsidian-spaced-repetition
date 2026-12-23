@@ -13,6 +13,7 @@ const it: IBaseLocale = {
     TOTAL_CARDS: "Schede totali",
     BACK: "Indietro",
     SKIP: "Salta",
+    SKIP_TOOLTIP: "Salta: nascosta finché non riapri il ripasso (programmazione invariata)",
     EDIT_CARD: "Modifica scheda",
     RESET_CARD_PROGRESS: "Ripristina i progressi della scheda",
     HARD: "Difficile",

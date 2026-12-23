@@ -14,6 +14,7 @@ const pl: IBaseLocale = {
     TOTAL_CARDS: "Wszystkie karty",
     BACK: "Wstecz",
     SKIP: "Pomiń",
+    SKIP_TOOLTIP: "Pomiń: ukryta do ponownego otwarcia powtórki (harmonogram bez zmian)",
     EDIT_CARD: "Edytuj kartę",
     RESET_CARD_PROGRESS: "Zresetuj postęp karty",
     HARD: "Trudne",

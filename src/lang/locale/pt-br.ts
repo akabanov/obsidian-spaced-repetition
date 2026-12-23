@@ -15,6 +15,7 @@ const ptBR: IBaseLocale = {
     TOTAL_CARDS: "Total de Cartas",
     BACK: "Voltar",
     SKIP: "Pular",
+    SKIP_TOOLTIP: "Pular: oculto até você reabrir a revisão (agendamento inalterado)",
     EDIT_CARD: "Editar Cartão",
     RESET_CARD_PROGRESS: "Reiniciar o Progresso da Carta",
     HARD: "Difícil",
