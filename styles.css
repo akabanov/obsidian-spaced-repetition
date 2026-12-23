@@ -355,7 +355,6 @@ body:not(.is-mobile)
   .sr-response-button.sr-again-button::after {
   content: "0";
 }
-
 body:not(.is-mobile)
   .sr-card-container.sr-anki-keys:not(.sr-custom-hotkeys)
   .sr-response-button.sr-again-button::after {
@@ -366,7 +365,6 @@ body:not(.is-mobile)
   .sr-response-button.sr-hard-button::after {
   content: "1";
 }
-
 body:not(.is-mobile)
   .sr-card-container.sr-anki-keys:not(.sr-custom-hotkeys)
   .sr-response-button.sr-hard-button::after {
@@ -377,7 +375,6 @@ body:not(.is-mobile)
   .sr-response-button.sr-good-button::after {
   content: "2";
 }
-
 body:not(.is-mobile)
   .sr-card-container.sr-anki-keys:not(.sr-custom-hotkeys)
   .sr-response-button.sr-good-button::after {
@@ -388,7 +385,6 @@ body:not(.is-mobile)
   .sr-response-button.sr-easy-button::after {
   content: "3";
 }
-
 body:not(.is-mobile)
   .sr-card-container.sr-anki-keys:not(.sr-custom-hotkeys)
   .sr-response-button.sr-easy-button::after {
@@ -415,10 +411,15 @@ body:not(.is-mobile)
     --divider-width: 1px;
     margin: 0;
   }
-  & .sr-extended-menu-button {
+  & .sr-reset-button.mod-disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  & .sr-card-menu-button {
     display: none;
   }
-  & .sr-reset-button.mod-warning {
+  & .sr-reset-button.mod-warning,
+  & .sr-delete-button.mod-warning {
     --interactive-warning-hover: #fdf6f6;
     color: var(--text-error);
     background-color: var(--interactive-normal);
@@ -447,14 +448,11 @@ body:not(.is-mobile)
     display: none;
   }
 }
-.is-phone .sr-card-toolbar .sr-edit-button,
-.is-phone .sr-card-toolbar .sr-reset-button,
-.is-phone .sr-card-toolbar .sr-short-menu-button,
-.is-phone .sr-card-toolbar > .sr-divider,
-.is-phone .sr-card-toolbar .sr-skip-button {
+.is-phone .sr-card-toolbar .sr-card-action,
+.is-phone .sr-card-toolbar > .sr-divider {
   display: none;
 }
-.is-phone .sr-card-toolbar .sr-extended-menu-button {
+.is-phone .sr-card-toolbar .sr-card-menu-button {
   display: flex;
 }
 .is-phone .sr-card-toolbar .sr-current-deck-info,
@@ -464,38 +462,32 @@ body:not(.is-mobile)
 .is-phone .sr-card-toolbar .sr-flex-spacer.sr-center-spacer {
   display: flex;
 }
-@container (width < 850px) {
-  .is-mobile .sr-card-toolbar .sr-edit-button,
-  .is-mobile .sr-card-toolbar .sr-reset-button,
-  .is-mobile .sr-card-toolbar .sr-short-menu-button,
-  .is-mobile .sr-card-toolbar > .sr-divider,
-  .is-mobile .sr-card-toolbar .sr-skip-button {
+@container (width < 960px) {
+  .is-mobile .sr-card-toolbar .sr-card-action,
+  .is-mobile .sr-card-toolbar > .sr-divider {
     display: none;
   }
-  .is-mobile .sr-card-toolbar .sr-extended-menu-button {
+  .is-mobile .sr-card-toolbar .sr-card-menu-button {
     display: flex;
   }
   .is-mobile .sr-card-toolbar .sr-flex-spacer.sr-center-spacer {
     display: flex;
   }
 }
-@container (width < 730px) {
+@container (width < 840px) {
   .sr-card-toolbar {
     --deck-info-name-width: 15ch;
   }
 }
-@container (width < 690px) {
+@container (width < 800px) {
   .sr-card-toolbar {
     --deck-info-name-width: 20ch;
   }
-  .sr-card-toolbar .sr-edit-button,
-  .sr-card-toolbar .sr-reset-button,
-  .sr-card-toolbar .sr-short-menu-button,
-  .sr-card-toolbar > .sr-divider,
-  .sr-card-toolbar .sr-skip-button {
+  .sr-card-toolbar .sr-card-action,
+  .sr-card-toolbar > .sr-divider {
     display: none;
   }
-  .sr-card-toolbar .sr-extended-menu-button {
+  .sr-card-toolbar .sr-card-menu-button {
     display: flex;
   }
   .sr-card-toolbar .sr-flex-spacer.sr-center-spacer {
@@ -732,7 +724,6 @@ body:not(.is-mobile)
   overflow: visible;
   padding: 0;
 }
-#sr-modal-view .modal-close-button,
 #sr-modal-view .modal-header {
   display: none;
 }
