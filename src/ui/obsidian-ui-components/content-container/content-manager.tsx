@@ -408,7 +408,13 @@ export default class ContentManager {
                     }
                 }
             })
-            .catch((reason) => console.log(reason));
+            .catch((reason) => {
+                // Cancelled: leave the edit state, unless the view has moved on in the meantime
+                if (this.uiManager.uiState === UIState.EditModal) {
+                    this.uiManager.setUIState(currentUIState);
+                }
+                console.log(reason);
+            });
     }
 
     public async _jumpToCurrentCard(): Promise<void> {
