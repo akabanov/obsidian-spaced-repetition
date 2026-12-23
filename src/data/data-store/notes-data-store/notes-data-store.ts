@@ -6,11 +6,14 @@ import {
 import { IDataStore, StorageType } from "src/data/data-store/base/data-store";
 import { IFileModifier } from "src/data/data-store/base/file-modifier";
 import { RepItemStorageInfo } from "src/data/data-store/base/rep-item-storage-info";
-import { Question } from "src/data/data-structures/card/questions/question";
+import { CardType, Question } from "src/data/data-structures/card/questions/question";
 import { SRSettings } from "src/data/settings";
 import { RepItemScheduleInfo } from "src/scheduling/algorithms/base/rep-item-schedule-info";
 import { CommentParser } from "src/utils/comment-parser";
 import { countLines, MultiLineTextFinder } from "src/utils/strings";
+
+// Marks where the deleted question was, a character that markdown notes don't contain
+const DELETION_MARK = "\u0000";
 
 export class NotesDataStore implements IDataStore {
     public readonly storageType = StorageType.NOTES;
@@ -110,15 +113,50 @@ export class NotesDataStore implements IDataStore {
         const fileText: string = await question.note.file.read();
         const originalText: string = question.questionText.original;
         const leftOver: string = question.getTextLeftAfterDeletion();
-        const newText = MultiLineTextFinder.findAndReplace(fileText, originalText, leftOver);
+        const marked = MultiLineTextFinder.findAndReplace(
+            fileText,
+            originalText,
+            leftOver + DELETION_MARK,
+        );
 
         // Only write if note hasn't changed
-        if (newText !== null) {
+        if (marked !== null) {
+            const newText = this.removeTrailingEmptyLines(marked, question);
             await question.note.file.write(newText);
-            question.note.shiftLineNumbers(
-                question,
-                countLines(leftOver) - countLines(originalText),
-            );
+            question.note.shiftLineNumbers(question, countLines(newText) - countLines(fileText));
         }
+    }
+
+    /**
+     * Removes the deletion mark together with the empty lines that trailed the deleted question.
+     *
+     * One empty line stays if, without it, the text above would become part of the front of the
+     * multi-line or cloze card below.
+     */
+    private removeTrailingEmptyLines(markedText: string, deleted: Question): string {
+        const [before, after] = markedText.split(DELETION_MARK);
+        const rest = after.replace(/^(?:[ \t]*(?:\r?\n|$))+/, "");
+        if (rest === "") return before;
+
+        const lineAbove = before.trimEnd().split("\n").pop().trim();
+        // A tag line may sit directly on a card, an inline card or a comment is never absorbed
+        const isSafeAbove =
+            /^(?:#[^\s#]+\s*)*$/.test(lineAbove) ||
+            lineAbove.endsWith("-->") ||
+            lineAbove.includes(this.settings.singleLineCardSeparator);
+        const cardBelow = deleted.note.questionList.find(
+            (q) => q.lineNo > deleted.parsedQuestionInfo.lastLineNum,
+        );
+        const needsSeparator =
+            !before.endsWith("\n\n") &&
+            !isSafeAbove &&
+            cardBelow !== undefined &&
+            cardBelow.questionType !== CardType.SingleLineBasic &&
+            cardBelow.questionType !== CardType.SingleLineReversed &&
+            rest.startsWith(cardBelow.questionText.original.split("\n")[0]);
+
+        // Text kept from the deleted question (a tag line) has no line break of its own yet
+        const lineBreak = before === "" || before.endsWith("\n") ? "" : "\n";
+        return before + lineBreak + (needsSeparator ? "\n" : "") + rest;
     }
 }

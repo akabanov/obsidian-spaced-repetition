@@ -64,14 +64,36 @@ describe("delete card", () => {
         const text = "#flashcards\nQ\n?\nA\n\nZ::Y";
         const { qs, file } = await parse(text);
         await DataStore.getInstance().delete(qs[0]);
-        expect(await file.read()).toEqual("#flashcards\n\nZ::Y");
+        expect(await file.read()).toEqual("#flashcards\nZ::Y");
     });
 
     test("deleting a single-line card leaves its neighbours alone", async () => {
         const text = "#flashcards\nQ::A\n<!--SR:!2023-09-10,3,250-->\n\nZ::Y\n";
         const { qs, file } = await parse(text);
         await DataStore.getInstance().delete(qs[0]);
-        expect(await file.read()).toEqual("#flashcards\n\n\nZ::Y\n");
+        expect(await file.read()).toEqual("#flashcards\nZ::Y\n");
+    });
+});
+
+describe("delete card: trailing empty lines", () => {
+    test.each([
+        ["all of them, keeping those above", "A::B\n\nQ::A\n\n \n\nZ::Y", "A::B\n\nZ::Y"],
+        ["at the end of the note", "A::B\n\nQ\n?\nA\n\n\n", "A::B\n\n"],
+        ["of the only card", "Q::A\n\n\n", ""],
+        ["indentation of the next line stays", "Q::A\n\n    code", "    code"],
+        ["before a multi-line card", "Q::A\n\nZ\n?\nY", "Z\n?\nY"],
+        ["text above stays apart from it", "Text\nQ::A\n\n\nZ\n?\nY", "Text\n\nZ\n?\nY"],
+    ])("%s", async (_, text, expected) => {
+        const { qs, file } = await parse(`#flashcards\n\n${text}`);
+        const target = qs.find((q) => q.questionText.actualQuestion.startsWith("Q"));
+        await DataStore.getInstance().delete(target);
+        expect(await file.read()).toEqual(`#flashcards\n\n${expected}`);
+    });
+
+    test("later questions move up with the removed lines", async () => {
+        const { qs } = await parse("#flashcards\nQ::A\n\n\nZ::Y");
+        await DataStore.getInstance().delete(qs[0]);
+        expect(qs[1].lineNo).toBe(1);
     });
 });
 
