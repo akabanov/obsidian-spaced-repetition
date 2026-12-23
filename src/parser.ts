@@ -104,10 +104,23 @@ export function parse(text: string, options: ParserOptions): ParsedQuestionInfo[
         const currentLine = lines[i],
             currentTrimmed = lines[i].trim();
 
-        // Skip everything in HTML comments
-        if (currentLine.startsWith("<!--") && !currentLine.startsWith("<!--SR:")) {
-            while (i + 1 < lines.length && !currentLine.includes("-->")) i++;
-            i++;
+        // Don't look for cards inside HTML comments
+        if (
+            currentLine.startsWith("<!--") &&
+            !currentLine.startsWith("<!--SR:") &&
+            currentTrimmed !== options.multilineCardEndMarker
+        ) {
+            const commentStart = i;
+            while (i + 1 < lines.length && !lines[i].includes("-->")) i++;
+
+            if (cardText.length > 0) {
+                // Keep the comment, the card text has to match the note for it to be updated
+                for (const line of lines.slice(commentStart, i + 1)) {
+                    cardText += "\n" + line.trimEnd();
+                }
+            } else {
+                firstLineNo = i + 1;
+            }
             continue;
         }
 

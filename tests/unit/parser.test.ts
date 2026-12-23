@@ -766,6 +766,46 @@ test("Test not parsing cards in HTML comments", () => {
     ).toEqual([[CardType.SingleLineBasic, "a::b", 4, 4]]);
 });
 
+test("Test parsing cards around HTML comments", () => {
+    // one-line comment doesn't swallow the following line
+    expect(parseT("<!-- c -->\nA::B\nC::D", parserOptions)).toEqual([
+        [CardType.SingleLineBasic, "A::B", 1, 1],
+        [CardType.SingleLineBasic, "C::D", 2, 2],
+    ]);
+
+    // multi-line comment doesn't swallow the rest of the note
+    expect(parseT("<!--\nX::Y\n\nmore\n-->\nA::B", parserOptions)).toEqual([
+        [CardType.SingleLineBasic, "A::B", 5, 5],
+    ]);
+
+    // comment right before a multi-line card isn't part of it
+    expect(parseT("<!-- c -->\nQ\n?\nA", parserOptions)).toEqual([
+        [CardType.MultiLineBasic, "Q\n?\nA", 1, 3],
+    ]);
+
+    // comment inside a card is kept, so that the card text still matches the note
+    expect(parseT("Q\n?\nA1\n<!--\n\nX::Y\n-->\nA2\n\nC::D", parserOptions)).toEqual([
+        [CardType.MultiLineBasic, "Q\n?\nA1\n<!--\n\nX::Y\n-->\nA2", 0, 7],
+        [CardType.SingleLineBasic, "C::D", 9, 9],
+    ]);
+
+    // blank line after a trailing comment still ends the card
+    expect(parseT("Q\n?\nA\n<!-- c -->\n\ntext", parserOptions)).toEqual([
+        [CardType.MultiLineBasic, "Q\n?\nA\n<!-- c -->", 0, 3],
+    ]);
+
+    // comment used as the end marker
+    expect(
+        parseT("Q\n?\nA\n\nA2\n<!--end-->\nC::D", {
+            ...parserOptions,
+            multilineCardEndMarker: "<!--end-->",
+        }),
+    ).toEqual([
+        [CardType.MultiLineBasic, "Q\n?\nA\n\nA2", 0, 4],
+        [CardType.SingleLineBasic, "C::D", 6, 6],
+    ]);
+});
+
 test("Test not parsing 'cards' in codeblocks", () => {
     // block
     expect(parseT("```\nCodeblockq::CodeblockA\n```", parserOptions)).toEqual([]);
